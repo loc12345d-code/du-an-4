@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vocabulary - English Web</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Vocabulary</p>
+        <h1>Bedroom words</h1>
+      </div>
+      <nav class="plain-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="vocabulary.html" aria-current="page">Vocabulary</a>
+        <a href="review.html">Review</a>
+      </nav>
+    </header>
+
+    <main class="single-column">
+      <section class="word-controls">
+        <div class="control-row">
+          <input
+            id="vocab-search"
+            type="search"
+            placeholder="Search words..."
+            aria-label="Search vocabulary"
+          />
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+          <div class="segmented-control" aria-label="Learning status filter">
+            <button id="filter-all" class="active" type="button" data-status="all">All</button>
+            <button type="button" data-status="learned">Learned</button>
+            <button type="button" data-status="unlearned">Unlearned</button>
+          </div>
+          <button id="toggle-view" class="btn" type="button">
+            Switch to flashcards
+          </button>
+        </div>
+      </section>
+      <section
+        class="word-grid"
+        id="vocab-list"
+        aria-label="Vocabulary list"
+      ></section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

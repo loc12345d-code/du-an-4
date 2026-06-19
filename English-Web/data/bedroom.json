@@ -1,0 +1,112 @@
+[
+  {
+    "object": "window",
+    "word": "Window",
+    "ipa": "/'win-dow/",
+    "meaning": "Cua so",
+    "category": "Room",
+    "example": "The window is open in the morning.",
+    "description": "A window lets light and air into the room.",
+    "image": "images/bedroom.png",
+    "position": { "x": 150, "y": 160 }
+  },
+  {
+    "object": "desk",
+    "word": "Desk",
+    "ipa": "/desk/",
+    "meaning": "Ban hoc",
+    "category": "Furniture",
+    "example": "I put my notebook on the desk.",
+    "description": "A desk is a table used for studying, writing, or working.",
+    "image": "images/bedroom.png",
+    "position": { "x": 155, "y": 382 }
+  },
+  {
+    "object": "chair",
+    "word": "Chair",
+    "ipa": "/chair/",
+    "meaning": "Cai ghe",
+    "category": "Furniture",
+    "example": "She sits on the chair.",
+    "description": "A chair is used for sitting.",
+    "image": "images/bedroom.png",
+    "position": { "x": 180, "y": 470 }
+  },
+  {
+    "object": "wardrobe",
+    "word": "Wardrobe",
+    "ipa": "/'war-drobe/",
+    "meaning": "Tu quan ao",
+    "category": "Furniture",
+    "example": "My clothes are in the wardrobe.",
+    "description": "A wardrobe is used for storing clothes.",
+    "image": "images/bedroom.png",
+    "position": { "x": 335, "y": 260 }
+  },
+  {
+    "object": "lamp",
+    "word": "Lamp",
+    "ipa": "/lamp/",
+    "meaning": "Cai den",
+    "category": "Object",
+    "example": "The lamp is next to the bed.",
+    "description": "A lamp provides light for reading.",
+    "image": "images/bedroom.png",
+    "position": { "x": 475, "y": 300 }
+  },
+  {
+    "object": "bed",
+    "word": "Bed",
+    "ipa": "/bed/",
+    "meaning": "Cai giuong",
+    "category": "Furniture",
+    "example": "I sleep in my bed every night.",
+    "description": "This is a bed. It is used for sleeping.",
+    "image": "images/bedroom.png",
+    "position": { "x": 610, "y": 430 }
+  },
+  {
+    "object": "pillow",
+    "word": "Pillow",
+    "ipa": "/'pil-low/",
+    "meaning": "Cai goi",
+    "category": "Bedding",
+    "example": "The pillow is soft and white.",
+    "description": "A pillow is used to support the head when sleeping.",
+    "image": "images/bedroom.png",
+    "position": { "x": 640, "y": 350 }
+  },
+  {
+    "object": "bookshelf",
+    "word": "Bookshelf",
+    "ipa": "/'book-shelf/",
+    "meaning": "Ke sach",
+    "category": "Furniture",
+    "example": "There are books on the bookshelf.",
+    "description": "A bookshelf holds books and small objects.",
+    "image": "images/bedroom.png",
+    "position": { "x": 665, "y": 200 }
+  },
+  {
+    "object": "mirror",
+    "word": "Mirror",
+    "ipa": "/'mir-ror/",
+    "meaning": "Guong",
+    "category": "Object",
+    "example": "The mirror is near the plant.",
+    "description": "A mirror reflects your image.",
+    "image": "images/bedroom.png",
+    "position": { "x": 835, "y": 325 }
+  },
+  {
+    "object": "plant",
+    "word": "Plant",
+    "ipa": "/plant/",
+    "meaning": "Cay canh",
+    "category": "Object",
+    "example": "The plant is beside the mirror.",
+    "description": "A plant makes the room feel fresh and lively.",
+    "image": "images/bedroom.png",
+    "position": { "x": 800, "y": 495 }
+  }
+]

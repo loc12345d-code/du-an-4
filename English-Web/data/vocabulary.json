@@ -1,0 +1,8 @@
+[
+  { "word": "table", "image": "images/table.png", "audio": "audio/table.mp3" },
+  {
+    "word": "fridge",
+    "image": "images/fridge.png",
+    "audio": "audio/fridge.mp3"
+  }
+]

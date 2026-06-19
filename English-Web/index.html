@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>English Web - Home</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Interactive English room</p>
+        <h1>Learn bedroom vocabulary by exploring the picture</h1>
+      </div>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="vocabulary.html">Vocabulary</a>
+        <a href="review.html">Review</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="learning-panel" aria-labelledby="room-title">
+        <div class="panel-copy">
+          <p class="eyebrow">Bedroom</p>
+          <h2 id="room-title">Tap a marker to hear and save a word</h2>
+          <p id="room-status" class="status-text">Loading room...</p>
+        </div>
+
+        <div class="room-container">
+          <img
+            id="room-image"
+            src="images/bedroom.png"
+            alt="Bedroom vocabulary scene"
+          />
+          <div
+            id="hotspots"
+            class="hotspots"
+            aria-label="Vocabulary hotspots"
+          ></div>
+        </div>
+      </section>
+
+      <aside class="progress-panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">Today's practice</h2>
+        <p>Learned words are saved in this browser as you tap markers.</p>
+        <div class="goal-meter" aria-label="Daily goal progress">
+          <div class="goal-meter-bar"><span id="goal-fill"></span></div>
+          <div class="goal-meter-copy">
+            Daily goal: <strong id="stat-goal">0/5</strong>
+          </div>
+        </div>
+        <div class="progress-summary" id="progress-summary">
+          <div><strong>Today</strong>: <span id="stat-today">0</span></div>
+          <div><strong>Total</strong>: <span id="stat-total">0</span></div>
+          <div>
+            <strong>Not learned</strong>: <span id="stat-remaining">0</span>
+          </div>
+          <div>
+            <strong>Streak</strong>: <span id="stat-streak">0</span> days
+          </div>
+        </div>
+        <a class="btn primary" href="review.html">Review words</a>
+      </aside>
+
+      <div
+        id="vocab-popup"
+        class="vocab-popup"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="p-word"
+        aria-describedby="p-desc"
+        hidden
+      >
+        <div class="popup-content">
+          <button id="popup-close" class="popup-close" aria-label="Close popup">
+            &times;
+          </button>
+          <img id="p-image" class="popup-image" src="images/bedroom.png" alt="" />
+          <div id="p-category" class="tag">Category</div>
+          <h3 id="p-word">Word</h3>
+          <div id="p-ipa" class="ipa"></div>
+          <div id="p-meaning" class="meaning"></div>
+          <p id="p-example" class="example"></p>
+          <div class="popup-actions">
+            <button id="p-play" class="btn">Play</button>
+            <button id="p-prev" class="btn" aria-label="Previous word">Prev</button>
+            <button id="p-next" class="btn" aria-label="Next word">Next</button>
+            <button id="p-more" class="btn">More</button>
+            <button id="p-learned" class="btn">Mark learned</button>
+          </div>
+          <div id="p-desc" class="description" hidden></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/hover.js"></script>
+  </body>
+</html>

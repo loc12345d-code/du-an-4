@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review - English Web</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Review</p>
+        <h1>Today's learned words</h1>
+      </div>
+      <nav class="plain-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="vocabulary.html">Vocabulary</a>
+        <a href="review.html" aria-current="page">Review</a>
+      </nav>
+    </header>
+
+    <main class="single-column">
+      <section class="word-stats" aria-label="Review statistics">
+        <div>
+          <strong>Words learned today</strong>: <span id="review-today">0</span>
+        </div>
+        <div>
+          <strong>Total words learned</strong>: <span id="review-total">0</span>
+        </div>
+        <div>
+          <strong>Streak</strong>: <span id="review-streak">0</span> days
+        </div>
+      </section>
+      <section class="quiz-panel" id="quiz-panel" aria-label="Review quiz">
+        <div class="quiz-header">
+          <h2>Quick quiz</h2>
+          <div class="segmented-control" id="quiz-mode" aria-label="Quiz mode">
+            <button type="button" class="active" data-mode="meaning">Choose meaning</button>
+            <button type="button" data-mode="typing">Type word</button>
+            <button type="button" data-mode="listening">Listen</button>
+          </div>
+        </div>
+        <div class="quiz-card" id="quiz-card">
+          <div id="quiz-word" class="quiz-word">Loading...</div>
+          <input id="quiz-input" class="quiz-input" type="text" placeholder="Type the English word" hidden />
+          <div id="quiz-options" class="quiz-options"></div>
+          <div class="quiz-actions">
+            <button id="quiz-check" class="btn" type="button" hidden>Check</button>
+            <button id="quiz-audio" class="btn" type="button">Listen</button>
+            <button id="quiz-next" class="btn primary" type="button">
+              Next
+            </button>
+          </div>
+          <div
+            id="quiz-feedback"
+            class="quiz-feedback"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+      <section
+        class="word-grid"
+        id="review-list"
+        aria-label="Learned words"
+      ></section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore - English Web</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Explore</p>
+        <h1>Bedroom</h1>
+        <p id="room-status" class="status-text">Loading room...</p>
+      </div>
+      <nav class="plain-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="vocabulary.html">Vocabulary</a>
+        <a href="review.html">Review</a>
+      </nav>
+    </header>
+
+    <main class="single-column">
+      <div class="room-container">
+        <img id="room-image" src="images/bedroom.png" alt="Bedroom" />
+        <div id="hotspots" class="hotspots" aria-label="Vocabulary hotspots"></div>
+      </div>
+
+      <div
+        id="vocab-popup"
+        class="vocab-popup"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="p-word"
+        aria-describedby="p-desc"
+        hidden
+      >
+        <div class="popup-content">
+          <button id="popup-close" class="popup-close" aria-label="Close popup">&times;</button>
+          <img id="p-image" class="popup-image" src="images/bedroom.png" alt="" />
+          <div id="p-category" class="tag">Category</div>
+          <h3 id="p-word">Word</h3>
+          <div id="p-ipa" class="ipa"></div>
+          <div id="p-meaning" class="meaning"></div>
+          <p id="p-example" class="example"></p>
+          <div class="popup-actions">
+            <button id="p-play" class="btn">Play</button>
+            <button id="p-prev" class="btn" aria-label="Previous word">Prev</button>
+            <button id="p-next" class="btn" aria-label="Next word">Next</button>
+            <button id="p-more" class="btn">More</button>
+            <button id="p-learned" class="btn">Mark learned</button>
+          </div>
+          <div id="p-desc" class="description" hidden></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/hover.js"></script>
+  </body>
+</html>
