@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Image Lab - English Web</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">AI Image Recognition</p>
+        <h1>Turn any picture into an English lesson</h1>
+        <p class="status-text">
+          Upload a real-life image, detect objects, then study the generated vocabulary.
+        </p>
+      </div>
+      <nav class="plain-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="ai-lab.html" aria-current="page">AI Image Lab</a>
+        <a href="vocabulary.html">Vocabulary</a>
+        <a href="review.html">Review</a>
+      </nav>
+    </header>
+
+    <main class="ai-layout">
+      <section class="ai-workspace" aria-labelledby="ai-title">
+        <div class="panel-copy">
+          <p class="eyebrow">Create your own lesson</p>
+          <h2 id="ai-title">Upload image</h2>
+          <p id="ai-status" class="status-text">Choose an image to begin.</p>
+        </div>
+
+        <div class="ai-upload-row">
+          <label class="upload-box" for="image-upload">
+            <span>Choose image</span>
+            <input id="image-upload" type="file" accept="image/*" />
+          </label>
+          <button id="detect-btn" class="btn primary" type="button" disabled>
+            Detect objects
+          </button>
+          <button id="save-lesson-btn" class="btn" type="button" disabled>
+            Save vocabulary
+          </button>
+        </div>
+
+        <div class="ai-stage" id="ai-stage">
+          <img id="ai-image" alt="Uploaded learning scene" hidden />
+          <div id="ai-overlay" class="ai-overlay" aria-label="Detected object markers"></div>
+          <div id="ai-empty" class="ai-empty">Image preview appears here.</div>
+        </div>
+      </section>
+
+      <aside class="ai-side-panel">
+        <section class="ai-card" aria-labelledby="detected-title">
+          <h2 id="detected-title">Detected objects</h2>
+          <div id="detected-list" class="detected-list"></div>
+        </section>
+
+        <section class="ai-card" aria-labelledby="manual-title">
+          <h2 id="manual-title">Add object manually</h2>
+          <div class="manual-form">
+            <input id="manual-word" type="text" placeholder="Word, e.g. Laptop" />
+            <input id="manual-meaning" type="text" placeholder="Meaning, e.g. May tinh xach tay" />
+            <button id="manual-add" class="btn" type="button">Add word</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="ai-lesson" aria-labelledby="lesson-title">
+        <div class="quiz-header">
+          <div>
+            <p class="eyebrow">Generated lesson</p>
+            <h2 id="lesson-title">Vocabulary from your image</h2>
+          </div>
+          <button id="clear-ai-words" class="btn" type="button">Clear saved AI words</button>
+        </div>
+        <div id="ai-word-grid" class="word-grid"></div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/image-ai.js"></script>
+  </body>
+</html>

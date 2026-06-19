@@ -19,7 +19,7 @@ function initVocabularyPage() {
   const toggleView = document.getElementById("toggle-view");
   const vocabList = document.getElementById("vocab-list");
 
-  if (!vocabList || !Array.isArray(window.roomData)) return;
+  if (!vocabList) return;
 
   let isFlashcard = false;
   let filterText = "";
@@ -85,7 +85,7 @@ function initVocabularyPage() {
 
 function getFilteredWords(filterText, category, status) {
   const query = filterText.trim().toLowerCase();
-  return window.roomData.filter((item) => {
+  return getWordBank().filter((item) => {
     const learned = isLearned(item.word);
     const matchesQuery =
       !query ||
@@ -104,8 +104,8 @@ function getFilteredWords(filterText, category, status) {
 }
 
 function populateCategoryFilter(select) {
-  if (!select || !Array.isArray(window.roomData)) return;
-  const categories = [...new Set(window.roomData.map((item) => item.category))].sort();
+  if (!select) return;
+  const categories = [...new Set(getWordBank().map((item) => item.category))].sort();
   select.innerHTML =
     '<option value="all">All categories</option>' +
     categories.map((item) => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join("");
@@ -145,10 +145,10 @@ function initReviewPage() {
 
 function renderReviewList() {
   const list = document.getElementById("review-list");
-  if (!list || !Array.isArray(window.roomData)) return;
+  if (!list) return;
 
   const learnedWords = window.storage ? window.storage.getAllLearned() : [];
-  const words = window.roomData.filter((item) => learnedWords.includes(item.word));
+  const words = getWordBank().filter((item) => learnedWords.includes(item.word));
 
   list.innerHTML = words.length
     ? words.map(createReviewCard).join("")
@@ -193,9 +193,7 @@ function initReviewQuiz() {
   if (!panel || !wordEl || !inputEl || !optionsEl || !feedbackEl || !audioBtn || !checkBtn || !nextBtn) return;
 
   const learnedWords = window.storage ? window.storage.getAllLearned() : [];
-  const quizWords = Array.isArray(window.roomData)
-    ? window.roomData.filter((item) => learnedWords.includes(item.word))
-    : [];
+  const quizWords = getWordBank().filter((item) => learnedWords.includes(item.word));
 
   if (!quizWords.length) {
     panel.innerHTML = `
@@ -284,7 +282,7 @@ function initReviewQuiz() {
 }
 
 function makeOptions(question, key) {
-  const wrongOptions = window.roomData
+  const wrongOptions = getWordBank()
     .filter((item) => item[key] !== question[key])
     .sort(() => Math.random() - 0.5)
     .slice(0, 3);
@@ -322,7 +320,7 @@ function updateProgressSummary() {
 }
 
 function getStats() {
-  const totalWords = Array.isArray(window.roomData) ? window.roomData.length : 0;
+  const totalWords = getWordBank().length;
   const today = window.storage ? window.storage.getLearnedToday().length : 0;
   const total = window.storage ? window.storage.getAllLearned().length : 0;
   const streak = window.storage ? window.storage.getStreak() : 0;
@@ -342,6 +340,22 @@ function createEmptyState(title, copy, linkText, href) {
       ${linkText && href ? `<a class="btn primary" href="${escapeHtml(href)}">${escapeHtml(linkText)}</a>` : ""}
     </article>
   `;
+}
+
+function getWordBank() {
+  const baseWords = Array.isArray(window.roomData) ? window.roomData : [];
+  const aiWords = window.storage ? window.storage.getGeneratedWords() : [];
+  const merged = [...baseWords];
+
+  aiWords.forEach((word) => {
+    if (!word || !word.word) return;
+    const exists = merged.some(
+      (item) => item.word.toLowerCase() === word.word.toLowerCase(),
+    );
+    if (!exists) merged.push(word);
+  });
+
+  return merged;
 }
 
 function speak(word) {

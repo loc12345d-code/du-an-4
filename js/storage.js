@@ -1,6 +1,7 @@
 // storage.js - simple localStorage wrapper to track learned words by date
 (function () {
   const KEY = "english_learning_learned";
+  const AI_WORDS_KEY = "english_learning_ai_words";
 
   function _load() {
     try {
@@ -13,6 +14,19 @@
 
   function _save(obj) {
     localStorage.setItem(KEY, JSON.stringify(obj));
+  }
+
+  function _loadAiWords() {
+    try {
+      const raw = localStorage.getItem(AI_WORDS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function _saveAiWords(words) {
+    localStorage.setItem(AI_WORDS_KEY, JSON.stringify(words));
   }
 
   function todayKey() {
@@ -72,6 +86,34 @@
     return streak;
   }
 
+  function saveGeneratedWords(words) {
+    const existing = _loadAiWords();
+    const next = [...existing];
+
+    words.forEach((word) => {
+      if (!word || !word.word) return;
+      const index = next.findIndex(
+        (item) => item.word.toLowerCase() === word.word.toLowerCase(),
+      );
+      if (index >= 0) {
+        next[index] = { ...next[index], ...word, source: "AI Image" };
+      } else {
+        next.push({ ...word, source: "AI Image" });
+      }
+    });
+
+    _saveAiWords(next);
+    return next;
+  }
+
+  function getGeneratedWords() {
+    return _loadAiWords();
+  }
+
+  function clearGeneratedWords() {
+    _saveAiWords([]);
+  }
+
   window.storage = {
     addLearned,
     getLearned,
@@ -80,5 +122,8 @@
     hasLearned,
     getLearnedDates,
     getStreak,
+    saveGeneratedWords,
+    getGeneratedWords,
+    clearGeneratedWords,
   };
 })();
